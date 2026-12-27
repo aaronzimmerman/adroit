@@ -12,7 +12,7 @@
   }
   button:hover:not(:disabled) { border-color: var(--muted); }
   button:disabled { opacity: 0.45; cursor: default; }
-  button.primary { background: #1d4d43; border-color: #2f7a69; }
+  button.primary { background: var(--primary); border-color: var(--primary-line); color: var(--primary-text); }
   button.link { background: none; border: none; padding: 0; color: var(--accent); text-align: left; }
   input, textarea, select {
     font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line);
@@ -66,7 +66,7 @@
   .dependents.heavy { color: var(--amber); }
   .below-icon { opacity: 0.85; }
   .note-group > summary .badge { margin-left: 8px; text-transform: none; letter-spacing: 0; }
-  .dubious-box { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--amber); border-radius: 8px; background: #2a2010; }
+  .dubious-box { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--amber); border-radius: 8px; background: var(--amber-bg); }
   .decision-card { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px; margin: 12px 0 16px; background: var(--panel-2); }
   .decision-id { color: var(--accent); }
   .decision-text { margin: 2px 0 8px; font-size: 19px; line-height: 1.45; font-weight: 500; color: var(--text); }
@@ -177,8 +177,8 @@
   .diff-line { display: grid; grid-template-columns: 42px 42px 1fr; width: max-content; min-width: 100%; }
   .diff-number { text-align: right; padding: 0 8px; color: var(--muted); user-select: none; font-size: 11px; border-right: 1px solid var(--line); }
   .diff-text { padding: 0 12px; }
-  .diff-add { background: #15372e; color: #adf0d3; }
-  .diff-delete { background: #3d2028; color: #ffb3b8; }
+  .diff-add { background: var(--add-bg); color: var(--add-text); }
+  .diff-delete { background: var(--del-bg); color: var(--del-text); }
   .diff-meta { color: var(--muted); }
   .diff-hunk { background: var(--panel-2); color: var(--violet); margin: 8px 0; }
 

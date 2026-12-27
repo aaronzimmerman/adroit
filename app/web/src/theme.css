@@ -2,7 +2,6 @@
    variables on `.adroit` after this file, or by leaving this file out and setting them all.
    @DecisionRef ui:host-sets-the-look */
 .adroit {
-
   --bg: #0b0f17;
   --panel: #111723;
   --panel-2: #172031;
@@ -13,6 +12,14 @@
   --amber: #ffb347;
   --red: #ff6b6b;
   --violet: #b9a3ff;
+  --primary: #1d4d43;
+  --primary-line: #2f7a69;
+  --primary-text: #dfe6f5;
+  --amber-bg: #2a2010;
+  --add-bg: #15372e;
+  --add-text: #adf0d3;
+  --del-bg: #3d2028;
+  --del-text: #ffb3b8;
   color-scheme: dark;
   /* @DecisionRef ui:reading-type-serif — the UI reads in a serif; ids, paths and code stay monospaced. */
   --font: 15px/1.5 'Iowan Old Style', 'Charter', 'Palatino Linotype', Palatino, Georgia, serif;
