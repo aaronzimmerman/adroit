@@ -1,0 +1,5 @@
+id: ui:host-sets-the-look
+name: The host sets the look
+decision: >-
+  An app hosting the UI sets its colours and type and the UI changes nothing else on that app's
+  screens; standing alone it keeps its own look.

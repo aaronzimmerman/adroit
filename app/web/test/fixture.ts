@@ -1,6 +1,6 @@
 // A small LedgerView as the server would send it: an app tree, a capability the app root
 // includes, a view with typed fields, and one finding.
-import type { LedgerView, NodeDoc, NodeView, Place } from '@adroit/shared';
+import type { LedgerView, NodeDoc, NodeView, Place } from 'adroit/shared';
 
 const node = (
   path: string,
@@ -120,6 +120,7 @@ export function makeView(): LedgerView {
     corpus: 'fixture',
     domains: { app: 'The demo app.' },
     repo: '/tmp/fixture',
+    branch: 'feature/login',
     places,
     roots: places[''].children,
     findings: [

@@ -5,7 +5,7 @@
 // the server.
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import type { Finding } from '@adroit/shared';
+import type { Finding } from 'adroit/shared';
 import {
   buildStore,
   entryKind,

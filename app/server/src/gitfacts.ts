@@ -54,6 +54,15 @@ export class GitFacts {
 
   constructor(readonly repoRoot: string) {}
 
+  /** The branch checked out, or null on a detached head or in a repository with no commit. */
+  async branch(): Promise<string | null> {
+    try {
+      return (await runGit(this.repoRoot, ['symbolic-ref', '--quiet', '--short', 'HEAD'])).trim() || null;
+    } catch {
+      return null;
+    }
+  }
+
   async head(): Promise<string | null> {
     if (this.headHash !== undefined) return this.headHash;
     try {

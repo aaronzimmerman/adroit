@@ -1,7 +1,9 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { HistoryCommit } from '@adroit/shared';
+import type { HistoryCommit } from 'adroit/shared';
+import type { ReactNode } from 'react';
 import { App } from '../src/App.jsx';
+import { ClientContext, fetchClient } from '../src/client.js';
 import { HistoryPanel } from '../src/components/HistoryPanel.jsx';
 import { makeView } from './fixture.js';
 
@@ -27,6 +29,8 @@ function mockFetch(override?: (url: URL) => Response | Promise<Response> | undef
   vi.stubGlobal('fetch', mock);
   return mock;
 }
+
+const hosted = (ui: ReactNode) => <ClientContext.Provider value={fetchClient()}>{ui}</ClientContext.Provider>;
 
 describe('history mode', () => {
   // @DecisionRef ui:switch-reading-modes — returning to the full ledger restores its selected node.
@@ -54,7 +58,7 @@ describe('history mode', () => {
     mockFetch((url) => url.pathname === '/api/history/files' && url.searchParams.get('commit') === first.hash
       ? new Promise<Response>((resolve) => { finish = resolve; })
       : undefined);
-    render(<HistoryPanel inRepo />);
+    render(hosted(<HistoryPanel inRepo />));
     await screen.findByText('Reading changed files…');
     fireEvent.click(screen.getByRole('button', { name: /Initial ledger/ }));
     await screen.findByLabelText('diff lines');
@@ -68,7 +72,7 @@ describe('history mode', () => {
     mockFetch((url) => url.pathname === '/api/history/diff' && url.searchParams.get('path') === files[0].path
       ? new Promise<Response>((resolve) => { finish = resolve; })
       : undefined);
-    render(<HistoryPanel inRepo />);
+    render(hosted(<HistoryPanel inRepo />));
     await screen.findByText('Reading diff…');
     fireEvent.click(within(screen.getByRole('region', { name: 'changed files' })).getByRole('button', { name: /Deleted/ }));
     await screen.findByLabelText('diff lines');
@@ -83,7 +87,7 @@ describe('history mode', () => {
       if (url.pathname !== '/api/history') return undefined;
       return response({ head: first.hash, commits: url.searchParams.get('skip') === '0' ? [first] : [second], hasMore: url.searchParams.get('skip') === '0' });
     });
-    render(<HistoryPanel inRepo />);
+    render(hosted(<HistoryPanel inRepo />));
     fireEvent.click(await screen.findByRole('button', { name: 'Load older commits' }));
     await screen.findByRole('button', { name: /Initial ledger/ });
     expect(fetch).toHaveBeenCalledWith(`/api/history?skip=1&head=${first.hash}`, undefined);
@@ -102,7 +106,7 @@ describe('history mode', () => {
       if (url.pathname === '/api/history/diff' && !diffFailed) { diffFailed = true; return response({ refusal: 'Commit no longer available' }, 422); }
       return undefined;
     });
-    render(<HistoryPanel inRepo />);
+    render(hosted(<HistoryPanel inRepo />));
     expect((await screen.findByRole('alert')).textContent).toBe('History unavailable right now');
     fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
     await screen.findByText('Commit no longer available');
@@ -113,11 +117,11 @@ describe('history mode', () => {
 
   it('shows empty and non-Git histories clearly', async () => {
     const fetch = mockFetch((url) => url.pathname === '/api/history' ? response({ head: null, commits: [], hasMore: false }) : undefined);
-    const { unmount } = render(<HistoryPanel inRepo />);
+    const { unmount } = render(hosted(<HistoryPanel inRepo />));
     await screen.findByText('No commits have changed this ledger yet.');
     unmount();
     fetch.mockClear();
-    render(<HistoryPanel inRepo={false} />);
+    render(hosted(<HistoryPanel inRepo={false} />));
     expect(screen.getByText(/has no Git history/)).toBeTruthy();
     expect(fetch).not.toHaveBeenCalled();
   });

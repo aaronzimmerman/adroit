@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { Place } from '@adroit/shared';
+import type { Place } from 'adroit/shared';
 import { useLedger } from '../context.js';
 
 /**

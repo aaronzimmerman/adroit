@@ -1,15 +1,54 @@
 {
-  "name": "adroit-ui",
+  "name": "adroit",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "workspaces": [
-    "app/shared",
-    "app/server",
-    "app/web"
+  "description": "A product ledger: the rules, an explorer to embed in another app, and the same explorer standing alone.",
+  "bin": {
+    "adroit": "app/server/dist/index.js"
+  },
+  "exports": {
+    "./core": {
+      "types": "./app/server/dist/core.d.ts",
+      "default": "./app/server/dist/core.js"
+    },
+    "./server": {
+      "types": "./app/server/dist/app.d.ts",
+      "default": "./app/server/dist/app.js"
+    },
+    "./shared": {
+      "types": "./app/shared/dist/index.d.ts",
+      "default": "./app/shared/dist/index.js"
+    },
+    "./react": {
+      "types": "./app/web/dist-types/src/index.d.ts",
+      "default": "./app/web/dist-lib/index.js"
+    },
+    "./styles.css": "./app/web/src/styles.css",
+    "./theme.css": "./app/web/src/theme.css",
+    "./tools/*": "./tools/*",
+    "./ADROIT.md": "./ADROIT.md",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "ADROIT.md",
+    "README.md",
+    "seed",
+    "tools/*.mjs",
+    "tools/ui",
+    "tools/ui.html",
+    "app/shared/dist",
+    "app/server/dist",
+    "app/web/dist",
+    "app/web/dist-lib",
+    "app/web/dist-types",
+    "app/web/src/styles.css",
+    "app/web/src/theme.css"
   ],
   "scripts": {
     "clean": "node app/scripts/clean.mjs",
-    "build": "npm run clean && tsc -b app/shared app/server && npm run build -w app/web",
+    "build": "npm run clean && tsc -b app/shared app/server app/web && vite build app/web && vite build app/web --config app/web/vite.lib.config.ts",
+    "prepare": "npm run build",
     "app": "npm run build && node app/server/dist/index.js",
     "dev": "tsc -b app/shared app/server && node app/scripts/dev.mjs",
     "test:server": "vitest run --root app/server",
@@ -18,8 +57,36 @@
     "test:tools": "node --test tools/ledger.test.mjs tools/migrate.test.mjs",
     "test": "npm run build && npm run test:tools && npm run test:server && npm run test:web && npm run check:dead"
   },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.1.0",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.17.10",
+    "@types/react": "^18.3.14",
+    "@types/react-dom": "^18.3.5",
+    "@types/supertest": "^6.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "supertest": "^7.0.0",
     "typescript": "^5.6.3",
+    "vite": "^5.4.19",
     "vitest": "^2.1.9"
   }
 }

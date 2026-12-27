@@ -302,6 +302,11 @@ that resolve it, or dropped as unhelpful. While it stays, it is future work.
   of asking, becomes a node in the same change that acts on it, with what it rejected and its place
   in the tree.
 - **A ruling lands as one atomic commit** across every file it touches.
+- **The ledger travels with the code.** A ledger change starts on the branch of the work it
+  belongs to, beside that work's code, and reaches the main branch when that branch is merged: one
+  pull request carries the decision and the code that follows it. There is no ledger branch and no
+  second copy of the ledger to keep in step. A ledger change with no code to follow lands the same
+  way, on a branch that is then merged.
 - **Supersession deletes.** A superseded decision is deleted whole; git history is the archive.
   Deleting a node deletes everything nested beneath it, as deleting a feature deletes its parts;
   whatever should survive is moved out first. Code and test citations of the deleted ids are
@@ -481,7 +486,7 @@ read each implementation diff against the scoped ledger before it is handed back
 | Minting in the agent's vocabulary produced behavior the person never asked for | Echo concrete, visible behavior first |
 | The agent's own enumeration became structure no ruling created | Every structural element traces to a ruling, or it is deleted |
 | A superseded decision was kept because a test would go red | Delete it; the red test is the worklist |
-| A fix branch cited a decision that existed only on the ledger branch | Carry new nodes onto the code branch byte-identical |
+| A fix branch cited a decision that existed only on another branch | The decision is written on the branch of the code that cites it, and both merge together |
 | A proposal marked "awaiting sign-off" was implemented anyway | A question you wrote down is not yours to answer |
 | Context and rejected drifted into dated history, source pointers and glosses on the rule | Version control holds history; context is the author's own thinking, rejected holds only parallel alternatives |
 | A high node said "every surface …" and its descendants inherited a rule nobody ruled for them | A decision describes its own node; a node that needs the rule states its own how |
@@ -516,7 +521,7 @@ own ledger practice (as engineering nodes); this document is not copied into it.
 ## The tools
 
 The tools live in this repository and are run from the adopting project's directory; `ADROIT_DIR`
-names the adroit checkout:
+names the adroit checkout, or, in a project that installs adroit as a package, `node_modules/adroit`:
 
 ```bash
 node $ADROIT_DIR/tools/dump.mjs                             # the whole ledger, one JSON line per node

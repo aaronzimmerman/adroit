@@ -1,0 +1,8 @@
+id: ui:shows-the-branch
+name: Shows the branch
+decision: >-
+  The UI shows which branch the ledger's repository has checked out, since a change lands there.
+rejected:
+  - >-
+    landing every change on the main branch — a decision changed for work in flight would reach main
+    before the code that follows it

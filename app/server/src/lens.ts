@@ -4,7 +4,7 @@
 // the code's @DecisionRef bindings and the cited files' diffs, never from anyone's narrative.
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import type { CodeCitation } from '@adroit/shared';
+import type { CodeCitation } from 'adroit/shared';
 import type { GitFacts } from './gitfacts.js';
 import { UNCOMMITTED } from './clock.js';
 

@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { ChangeOutcome, LedgerView } from '@adroit/shared';
+import type { ChangeOutcome, LedgerView } from 'adroit/shared';
 
 export interface Ledger {
   view: LedgerView;

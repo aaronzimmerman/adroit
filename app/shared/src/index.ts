@@ -104,6 +104,8 @@ export interface LedgerView {
   domains: Record<string, string>;
   /** The git repository holding the ledger; null when there is none. */
   repo: string | null;
+  /** The branch that repository has checked out, where a change lands; null with no repository or no branch. */
+  branch: string | null;
   places: Record<string, Place>;
   /** The top-level places, in reading order. */
   roots: string[];

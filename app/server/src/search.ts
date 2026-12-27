@@ -3,7 +3,7 @@
 // field names and definitions, the domain registry, and the text of a file the parser refused.
 // @DecisionRef ui:no-privileged-id-lookup — an id is one more piece of text; a pasted id finds
 // its decision because its text matches, through the same match as every other field.
-import type { LedgerView, Place, SearchHit } from '@adroit/shared';
+import type { LedgerView, Place, SearchHit } from 'adroit/shared';
 
 // @DecisionRef eng:window-named-once — named once here: result and snippet bounds for one search.
 const SEARCH_MAX_HITS = 200;

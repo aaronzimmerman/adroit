@@ -51,7 +51,13 @@ A capability is technically a product tree that can be grafted onto any place in
 
 ## To Use
 
-Point an agent at the adroit.md file. Copy the code local and add to path to use the UI — the command "adroit" will open the /ledger directory in a browser.
+Point an agent at the ADROIT.md file.
+
+Standing alone: clone this repository, `npm install`, then `npm run app` serves the UI for the `ledger/` directory of wherever it is run (`--repo <dir>` or `--ledger <dir>` names another). Installed as a package, the same server is the `adroit` command.
+
+Inside another app: install this repository as a dependency (`npm install github:aaronzimmerman/adroit`). The app's server calls `ledgerService(dir)` from `adroit/core`, and its page shows `<LedgerExplorer client={…} />` from `adroit/react` with `adroit/styles.css`; colours and type are the host's to set. The same UI code serves both, so a change here reaches both.
+
+Ledger changes are made on the branch of the work they belong to and merged with its code.
 
 The agent should start using the ledger and you can use this as the system of record for decisions made through the back and forth of agentic development.
 

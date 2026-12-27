@@ -1,4 +1,4 @@
-import type { NodeView } from '@adroit/shared';
+import type { NodeView } from 'adroit/shared';
 import { labelOf, useLedger } from '../context.js';
 
 /**

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { SearchHit } from '@adroit/shared';
-import { api, reasonOf } from '../api.js';
+import type { SearchHit } from 'adroit/shared';
+import { reasonOf, useClient } from '../client.js';
 import { labelOf, useLedger } from '../context.js';
 
 /**
@@ -11,6 +11,7 @@ import { labelOf, useLedger } from '../context.js';
  * @DecisionRef ui:selecting-a-hit-travels — a hit travels to its place.
  */
 export function Search() {
+  const client = useClient();
   const { view, travel } = useLedger();
   const [q, setQ] = useState('');
   const [hits, setHits] = useState<SearchHit[] | null>(null);
@@ -23,7 +24,7 @@ export function Search() {
     }
     let live = true;
     const t = setTimeout(() => {
-      api.search(q).then(
+      client.search(q).then(
         (r) => live && (setHits(r.hits), setError(null)),
         (e) => live && setError(reasonOf(e, 'search failed')),
       );

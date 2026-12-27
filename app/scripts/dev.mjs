@@ -7,7 +7,7 @@ const root = path.resolve(fileURLToPath(import.meta.url), '../../..');
 const server = spawn('node', [path.join(root, 'app/server/dist/index.js'), '--repo', root], {
   stdio: 'inherit',
 });
-const web = spawn('npm', ['run', 'dev', '-w', 'app/web'], { stdio: 'inherit', cwd: root });
+const web = spawn('npx', ['vite', 'app/web'], { stdio: 'inherit', cwd: root });
 
 const stop = () => {
   server.kill();

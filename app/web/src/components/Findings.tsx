@@ -1,4 +1,4 @@
-import type { Finding } from '@adroit/shared';
+import type { Finding } from 'adroit/shared';
 import { labelOf, useLedger } from '../context.js';
 
 function FindingLine({ f }: { f: Finding }) {

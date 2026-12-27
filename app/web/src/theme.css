@@ -1,0 +1,20 @@
+/* The explorer's default colours and type. A host replaces any of them by setting the same
+   variables on `.adroit` after this file, or by leaving this file out and setting them all.
+   @DecisionRef ui:host-sets-the-look */
+.adroit {
+
+  --bg: #0b0f17;
+  --panel: #111723;
+  --panel-2: #172031;
+  --line: #253048;
+  --text: #dfe6f5;
+  --muted: #8794b0;
+  --accent: #7ee8c6;
+  --amber: #ffb347;
+  --red: #ff6b6b;
+  --violet: #b9a3ff;
+  color-scheme: dark;
+  /* @DecisionRef ui:reading-type-serif — the UI reads in a serif; ids, paths and code stay monospaced. */
+  --font: 15px/1.5 'Iowan Old Style', 'Charter', 'Palatino Linotype', Palatino, Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}

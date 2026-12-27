@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { ViewRecord } from '@adroit/shared';
+import type { ViewRecord } from 'adroit/shared';
 import { useLedger } from '../context.js';
 
 /** An id that travels to its place when the ledger holds it. */

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import type { ChangeRequest, Operation } from '@adroit/shared';
+import type { ChangeRequest, Operation } from 'adroit/shared';
 import { parseYaml } from '../src/adroit.js';
 import { applyChange, previewChange, Refusal } from '../src/change.js';
 import { openLedger } from '../src/ledger.js';

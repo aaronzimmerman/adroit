@@ -2,10 +2,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import type { ChangeOutcome, ChangePreview } from '@adroit/shared';
+import type { ChangeOutcome, ChangePreview } from 'adroit/shared';
+import { ClientContext, fetchClient } from '../src/client.js';
 import { LedgerContext } from '../src/context.js';
 import { DetailsPanel } from '../src/components/DetailsPanel.jsx';
 import { FindingsList } from '../src/components/Findings.jsx';
+import { IssuesPanel } from '../src/components/Issues.jsx';
 import { NavPanel } from '../src/components/NavPanel.jsx';
 import { Search } from '../src/components/Search.jsx';
 import { makeView } from './fixture.js';
@@ -43,7 +45,8 @@ beforeEach(() => {
 });
 afterEach(() => cleanup());
 
-const wrap = (ui: ReactNode) => render(<LedgerContext.Provider value={{ view, travel, landed }}>{ui}</LedgerContext.Provider>);
+const client = fetchClient();
+const wrap = (ui: ReactNode) => render(<ClientContext.Provider value={client}><LedgerContext.Provider value={{ view, travel, landed }}>{ui}</LedgerContext.Provider></ClientContext.Provider>);
 
 describe('the navigation panel', () => {
   it('shows the hierarchy from the roots down, and selecting a child makes it current', () => {
@@ -66,9 +69,9 @@ describe('the navigation panel', () => {
     const { rerender } = wrap(<NavPanel current="product/demo" expanded={open} onToggle={() => {}} />);
     expect(scrolled.at(-1)).toContain('Demo');
     rerender(
-      <LedgerContext.Provider value={{ view, travel, landed }}>
+      <ClientContext.Provider value={client}><LedgerContext.Provider value={{ view, travel, landed }}>
         <NavPanel current="views/widget.yaml" expanded={open} onToggle={() => {}} />
-      </LedgerContext.Provider>,
+      </LedgerContext.Provider></ClientContext.Provider>,
     );
     expect(scrolled.at(-1)).toContain('view:widget');
     cleanup();
@@ -486,5 +489,38 @@ describe('search and findings', () => {
     fireEvent.click(screen.getByRole('button', { name: /Parent rule/ }));
     expect(travel).toHaveBeenCalledWith('product/demo/parent-rule');
     expect(onClose).toHaveBeenCalled();
+  });
+});
+
+describe('the issues panel', () => {
+  // @DecisionRef ui:issues-in-one-list — every dubious mark and open question, in one list.
+  it('lists every dubious mark and open question in document order, and selecting one reports its place', () => {
+    const onSelect = vi.fn();
+    wrap(<IssuesPanel onSelect={onSelect} />);
+    const items = screen.getAllByRole('listitem');
+    expect(items.length).toBe(2);
+    expect(within(items[0]).getByText('question')).toBeTruthy();
+    expect(within(items[0]).getByText('Does the demo need accounts?')).toBeTruthy();
+    expect(within(items[1]).getByText('dubious')).toBeTruthy();
+    expect(within(items[1]).getByText(/"Parent rule" changed/)).toBeTruthy();
+    // @DecisionRef ui:selecting-issue-travels — selection hands the issue's place to the host.
+    fireEvent.click(within(items[1]).getByRole('button'));
+    expect(onSelect).toHaveBeenCalledWith('product/demo/parent-rule/online-only');
+  });
+
+  it('says so when the ledger carries no open issues', () => {
+    const clean = makeView();
+    for (const p of Object.values(clean.places)) {
+      if (p.node) {
+        delete p.node.doc.dubious;
+        delete p.node.doc.questions;
+      }
+    }
+    render(
+      <ClientContext.Provider value={client}><LedgerContext.Provider value={{ view: clean, travel, landed }}>
+        <IssuesPanel onSelect={() => {}} />
+      </LedgerContext.Provider></ClientContext.Provider>,
+    );
+    expect(screen.getByText(/no open issues/)).toBeTruthy();
   });
 });

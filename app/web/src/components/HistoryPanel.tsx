@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { HistoryCommit, HistoryDiff, HistoryFile, HistoryFiles } from '@adroit/shared';
-import { api, reasonOf } from '../api.js';
+import type { HistoryCommit, HistoryDiff, HistoryFile, HistoryFiles } from 'adroit/shared';
+import { reasonOf, useClient } from '../client.js';
 import { renderInstant } from '../time.js';
 
 const statusNames: Record<HistoryFile['status'], string> = { A: 'Added', M: 'Edited', D: 'Deleted', T: 'Type changed' };
@@ -14,6 +14,7 @@ export function HistoryPanel({ inRepo }: { inRepo: boolean }) {
 
 /** @DecisionRef ui:recent-ledger-commits — newest first, with older commits loaded on demand. */
 function HistoryBrowser({ onRefresh }: { onRefresh: () => void }) {
+  const client = useClient();
   const [commits, setCommits] = useState<HistoryCommit[]>([]);
   const [selected, setSelected] = useState<HistoryCommit | null>(null);
   const [skip, setSkip] = useState(0);
@@ -27,7 +28,7 @@ function HistoryBrowser({ onRefresh }: { onRefresh: () => void }) {
     let live = true;
     setLoading(true);
     setError(null);
-    api.history(skip, head.current ?? undefined).then(
+    client.history(skip, head.current ?? undefined).then(
       (page) => {
         if (!live) return;
         head.current = page.head;
@@ -85,6 +86,7 @@ function HistoryError({ message, retry }: { message: string; retry: () => void }
 
 /** @DecisionRef ui:commit-changed-files — the selected commit drives the adjacent file list. */
 function CommitFiles({ commit }: { commit: HistoryCommit }) {
+  const client = useClient();
   const [data, setData] = useState<HistoryFiles | null>(null);
   const [selected, setSelected] = useState<HistoryFile | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -92,7 +94,7 @@ function CommitFiles({ commit }: { commit: HistoryCommit }) {
   useEffect(() => {
     let live = true;
     setError(null);
-    api.historyFiles(commit.hash).then(
+    client.historyFiles(commit.hash).then(
       (r) => {
         if (!live) return;
         setData(r);
@@ -132,13 +134,14 @@ function CommitFiles({ commit }: { commit: HistoryCommit }) {
 
 /** @DecisionRef ui:selected-file-diff — show the patch with line numbers and addition/deletion marks. */
 function FileDiff({ commit, parent, file }: { commit: HistoryCommit; parent: string | null; file: HistoryFile }) {
+  const client = useClient();
   const [data, setData] = useState<HistoryDiff | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let live = true;
     setError(null);
-    api.historyDiff(commit.hash, file.path).then(
+    client.historyDiff(commit.hash, file.path).then(
       (r) => live && setData(r),
       (e) => live && setError(reasonOf(e, 'The file diff could not be read.')),
     );

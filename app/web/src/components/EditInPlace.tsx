@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import type { Operation } from '@adroit/shared';
+import type { Operation } from 'adroit/shared';
 import { ChangeFlow } from './ChangeFlow.jsx';
 
 /**

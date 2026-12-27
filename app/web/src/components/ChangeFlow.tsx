@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { ChangePreview, Operation } from '@adroit/shared';
-import { api, reasonOf } from '../api.js';
+import type { ChangePreview, Operation } from 'adroit/shared';
+import { reasonOf, useClient } from '../client.js';
 import { useLedger } from '../context.js';
 
 /**
@@ -20,6 +20,7 @@ export function ChangeFlow({
   operations: Operation[];
   onCancel: () => void;
 }) {
+  const client = useClient();
   const { landed } = useLedger();
   // The operations as they stood when the flow opened: a parent re-rendering never re-plans them.
   const [ops] = useState<Operation[]>(operations);
@@ -32,7 +33,7 @@ export function ChangeFlow({
     setBusy(true);
     setRefusal(null);
     try {
-      landed(await api.change({ operations: ops, ...(message.trim() ? { message } : {}) }));
+      landed(await client.change({ operations: ops, ...(message.trim() ? { message } : {}) }));
     } catch (e) {
       setRefusal(reasonOf(e, 'the change could not be committed'));
       setBusy(false);
@@ -42,7 +43,7 @@ export function ChangeFlow({
   useEffect(() => {
     let live = true;
     setRefusal(null);
-    api.preview({ operations: ops }).then(
+    client.preview({ operations: ops }).then(
       (p) => {
         if (!live) return;
         // @DecisionRef ui:single-field-one-act — nothing to show: the edit commits in one act.

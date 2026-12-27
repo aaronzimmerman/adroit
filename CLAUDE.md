@@ -17,12 +17,22 @@ This repository holds three things:
   `--diff [ref]`, `--open`.
 - `node --test tools/ledger.test.mjs tools/migrate.test.mjs` — the tools' own tests.
 
-These are the only copy of the tools. An adopting project runs them from here through `ADROIT_DIR`
-(ADROIT.md, The tools); a tool change is made here, never in a project.
+These are the only copy of the tools. An adopting project runs them from here through `ADROIT_DIR`,
+or from the installed package (ADROIT.md, The tools); a tool change is made here, never in a project.
 
 ## The app
 
-The ledger UI lives in `app/` (`app/shared`, `app/server`, `app/web`):
+The ledger UI lives in `app/` (`app/shared`, `app/server`, `app/web`), and the whole repository is
+one package, `adroit`, that another app installs to host the UI (`ui:hosted-by-any-app`):
+
+- `adroit/core` — `ledgerService(dir)`: every read and write of one ledger directory, no HTTP.
+  adroit's own server (`app/server/src/app.ts`) maps its routes onto it; a host maps its own protocol.
+- `adroit/react` — `<LedgerExplorer client={…} />`, with `fetchClient()` for adroit's own server. The
+  explorer reaches a ledger only through the client it is given.
+- `adroit/styles.css` and `adroit/theme.css` — the layout, scoped under `.adroit`, and the default
+  colours and type, which a host replaces by setting the same variables.
+- `adroit/shared` — the shapes that cross between the two.
+
 
 - `npm run app` — build and serve on port 4181.
 - `npm run dev` — dev servers.

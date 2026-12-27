@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { LedgerView } from '@adroit/shared';
-import { api, reasonOf } from '../api.js';
+import type { LedgerView } from 'adroit/shared';
+import { reasonOf, useClient } from '../client.js';
 
 /**
  * Which ledger is open, and the control to open another by its directory.
@@ -8,9 +8,12 @@ import { api, reasonOf } from '../api.js';
  * @DecisionRef principle:settings-live-in-context — the choice sits beside what it controls.
  */
 export function OpenLedger({ dir, onOpened }: { dir: string; onOpened: (view: LedgerView) => void }) {
+  const client = useClient();
   const [editing, setEditing] = useState(false);
   const [path, setPath] = useState(dir);
   const [error, setError] = useState<string | null>(null);
+  const open = client.open;
+  if (!open) return null;
   if (!editing) {
     return (
       <button className="link ledger-dir" title="open another ledger" onClick={() => setEditing(true)}>
@@ -23,7 +26,7 @@ export function OpenLedger({ dir, onOpened }: { dir: string; onOpened: (view: Le
       className="open-ledger"
       onSubmit={(e) => {
         e.preventDefault();
-        api.open(path).then(
+        open(path).then(
           (v) => {
             setEditing(false);
             setError(null);

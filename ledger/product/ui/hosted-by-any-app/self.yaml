@@ -1,0 +1,12 @@
+id: ui:hosted-by-any-app
+name: Hosted by any app
+decision: >-
+  The ledger UI is one piece another app shows inside its own screens, over a ledger that app names,
+  and the same piece standing alone is the adroit tool; a change to the UI reaches both.
+rejected:
+  - >-
+    a copy of the UI kept inside each app that wants one — the copies drift, and a rule changed in
+    one is not changed in the other
+  - >-
+    the UI usable only inside a host app — a project that adopts the method needs nothing else
+    installed to read and change its ledger

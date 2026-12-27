@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import * as path from 'node:path';
 import request from 'supertest';
-import type { LedgerView, SearchHit } from '@adroit/shared';
+import type { LedgerView, SearchHit } from 'adroit/shared';
 import { createApp } from '../src/app.js';
 import { commitAll, ledgerOf, makeFixtureRepo, rmFixture, write } from './fixture.js';
 

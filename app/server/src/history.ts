@@ -1,6 +1,6 @@
 import * as path from 'node:path';
 import * as fs from 'node:fs';
-import type { HistoryCommit, HistoryDiff, HistoryFile, HistoryFiles, HistoryPage } from '@adroit/shared';
+import type { HistoryCommit, HistoryDiff, HistoryFile, HistoryFiles, HistoryPage } from 'adroit/shared';
 import { Refusal } from './change.js';
 import { GitFacts, runGit } from './gitfacts.js';
 

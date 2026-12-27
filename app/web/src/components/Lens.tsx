@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { CodeCitation } from '@adroit/shared';
-import { api, reasonOf } from '../api.js';
+import type { CodeCitation } from 'adroit/shared';
+import { reasonOf, useClient } from '../client.js';
 import { renderInstant } from '../time.js';
 
 /**
@@ -11,11 +11,12 @@ import { renderInstant } from '../time.js';
  * @DecisionRef ui:lens-shows-what-changed — the file's diff since the decision changed.
  */
 export function Lens({ id }: { id: string }) {
+  const client = useClient();
   const [citations, setCitations] = useState<CodeCitation[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     let live = true;
-    api.lens(id).then(
+    client.lens(id).then(
       (r) => live && setCitations(r.citations),
       (e) => live && setError(reasonOf(e, 'the code could not be read')),
     );

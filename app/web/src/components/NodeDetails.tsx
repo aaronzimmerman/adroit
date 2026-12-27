@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { NodeView, Operation } from '@adroit/shared';
+import type { NodeView, Operation } from 'adroit/shared';
 import { labelOf, useLedger } from '../context.js';
 import { ChangeFlow } from './ChangeFlow.jsx';
 import { EditInPlace, linesEditor, textEditor } from './EditInPlace.jsx';

@@ -4,7 +4,7 @@
 // @DecisionRef principle:derive-dont-materialize — rebuilt from the files on every request.
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import type { LedgerView, NodeDoc, NodeView, Place, ViewField, ViewRecord } from '@adroit/shared';
+import type { LedgerView, NodeDoc, NodeView, Place, ViewField, ViewRecord } from 'adroit/shared';
 import {
   CORPUS_KEY,
   corpusNameOf,
@@ -186,6 +186,8 @@ export async function buildView(opened: Opened, git: GitFacts | null): Promise<L
     corpus: corpusNameOf(store, dir),
     domains,
     repo: git?.repoRoot ?? null,
+    // @DecisionRef ui:shows-the-branch — the branch a change would land on, read fresh.
+    branch: git ? await git.branch() : null,
     places,
     roots: places[''].children,
     findings: opened.findings,

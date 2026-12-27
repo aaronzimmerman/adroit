@@ -10,13 +10,13 @@ import * as path from 'node:path';
 const appDir = path.resolve(fileURLToPath(import.meta.url), '../..');
 const baselinePath = path.join(appDir, 'scripts', 'dead-exports-baseline.json');
 
-const ENTRY_FILES = ['index.ts', 'main.tsx', 'vite.config.ts', 'vitest.config.ts', 'dev.mjs'];
+const ENTRY_FILES = ['index.ts', 'core.ts', 'main.tsx', 'vite.config.ts', 'vite.lib.config.ts', 'vitest.config.ts', 'dev.mjs'];
 
 function* walk(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) {
-      if (!['node_modules', 'dist', 'dist-types'].includes(e.name)) yield* walk(p);
+      if (!['node_modules', 'dist', 'dist-types', 'dist-lib'].includes(e.name)) yield* walk(p);
     } else if (/\.(ts|tsx)$/.test(e.name)) {
       yield p;
     }

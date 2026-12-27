@@ -7,7 +7,7 @@
 // refused change leaves the working tree exactly as it found it.
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import type { ChangeOutcome, ChangePreview, ChangeRequest, NodeField, Operation, Removed, Suspect } from '@adroit/shared';
+import type { ChangeOutcome, ChangePreview, ChangeRequest, NodeField, Operation, Removed, Suspect } from 'adroit/shared';
 import {
   emitYaml,
   entryKind,

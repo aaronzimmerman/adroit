@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Operation, Place } from '@adroit/shared';
+import type { Operation, Place } from 'adroit/shared';
 import { labelOf, useLedger } from '../context.js';
 import { ChangeFlow } from './ChangeFlow.jsx';
 
