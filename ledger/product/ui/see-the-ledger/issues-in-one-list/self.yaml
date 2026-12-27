@@ -1,0 +1,12 @@
+id: ui:issues-in-one-list
+name: Issues in one list
+decision: >-
+  A user reads the ledger's open issues — every dubious mark and open question — in one list, a
+  reading mode beside the full ledger and its history.
+rejected:
+  - >-
+    highlighting issue rows in the navigation panel alone — the marks already show on each node, and
+    answer "what needs attention here", never "what needs attention anywhere"
+context: >-
+  "lets add a third top level option to the ui - issues. This highlights decisions marked dubious or
+  questions"

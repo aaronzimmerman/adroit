@@ -1,0 +1,3 @@
+id: ui:selecting-issue-travels
+name: Selecting an issue travels
+decision: Selecting an issue makes its node current in the full ledger.
